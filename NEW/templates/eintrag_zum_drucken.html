@@ -1,0 +1,152 @@
+<style>
+    .center{
+        margin: auto;
+        width: 510px;
+    }
+    
+    p{
+        font-family: Helvetica, sans-serif;
+        font-size: 20px; 
+    }
+
+    .grid1{
+        display: grid;
+        grid-template-columns: 200px 200px; 
+        column-gap: 5px;
+        row-gap: 5px;
+        font-family: Helvetica, sans-serif;
+        font-size: 18px; 
+
+
+    }
+
+    .header_1{
+        text-align: right;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+</style>
+
+
+
+<div class="center">
+    <h1>
+        <a href="/">Reifeneinlagerung</a>
+    </h1>
+
+    <p>Ihr Beleg für die Einlagerung ihrer Räder/Reifen</p>
+
+    <div class="grid1">
+        <div class="header_1">
+            <label>Datum der Einlagerung :</label>
+        </div>
+        <div >
+            <label>{{ datumforpdf }}</label>
+        </div>
+
+        <div class="header_1">
+            <label>Name des Kunden :</label>
+        </div>
+
+        <div >
+            <label>{{ nameforpdf }}</label>
+        </div>
+        <div class="header_1">
+            <label>Kennzeichen :</label>
+        </div>
+
+        <div >
+            <label>{{ kennzeichenforpdf }}</label>
+        </div>
+
+        <div class="header_1">
+            <label>Lagerplatz :</label>
+        </div>
+
+        <div>
+            <label>{{ lagerplatzforpdf }}</label>
+        </div>
+
+        <div class="header_1">
+            <label>Das Fahrzeug :</label>
+        </div>
+
+        <div >
+            <label>{{ autoforpdf }}</label>
+        </div>
+
+        <div class="header_1">
+            <label>Art der eingelagerten Reifen :</label>
+        </div>
+
+        <div >
+            <label>{{ reifenartforpdf }}</label>
+        </div>
+        <div class="header_1">
+            <label>Art der eingelagerten Felgen :</label>
+        </div>
+
+        <div>
+            <label>{{ felgenartforpdf }}</label>
+        </div>
+
+        <div class="header_1">
+            <label>Profiltiefe der Reifen der Vorderachse :</label>
+        </div>
+
+        <div>
+            <label>{{ profiltiefevorneforpdf }}</label>
+        </div>
+
+        <div class="header_1">
+            <label>Profiltiefe der Reifen der Hinterachse :</label>
+        </div>
+
+        <div>
+            <label>{{ profiltiefehintenforpdf }}</label>
+        </div>
+
+        <div class="header_1">
+            <label>Radkappen :</label>
+        </div>
+
+        <div>
+            <label>{{ radkappenforpdf }}</label>
+        </div>
+        <div class="header_1">
+            <label>Radschrauben :</label>
+        </div>
+
+        <div>
+            <label>{{ radschraubenforpdf }}</label>
+        </div>
+
+        <div class="header_1">
+            <label>Felgenschloss :</label>
+        </div>
+
+        <div>
+            <label>{{ felgenschlossforpdf }}</label>
+        </div>
+
+        <div class="header_1">
+            <label>Hinweise :</label>
+        </div>
+
+        <div>
+            <label>{{ hinweiseforpdf }}</label>
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+

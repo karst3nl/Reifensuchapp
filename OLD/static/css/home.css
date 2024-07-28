@@ -1,0 +1,151 @@
+.center{
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top:70px;
+    
+}
+
+.main_buttons_location{
+    display:grid;
+    grid-template-columns: auto auto auto;
+    
+    column-gap: 10px;
+
+}
+
+.main_button_style{
+   
+    font-family:Helvetica, sans-serif;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border: none;
+    
+    
+    background-color: black;
+    color:white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 30px;
+    vertical-align: middle;
+    transition: box-shadow 0.2s;
+    transition: background-color 0.1s;
+}
+
+.main_button_style:hover{
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+}
+.main_button_style:active{
+    background-color: green;
+}
+
+.search_input_rows{
+    display: grid;
+    row-gap: 15px;
+    grid-template-rows: auto auto auto;
+
+}
+
+.search_input_collumns{
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 10px;
+}
+
+
+
+.search_input_box_style{
+    width: 200px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: lightgray;
+    font-family:Helvetica, sans-serif;
+    font-size: 25px;
+    transition: box-shadow 0.2s;
+    transition: background-color 0.1s;
+}
+.search_input_box_style:hover{
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.7);
+}
+
+
+
+.search_button_style{
+    font-family:Helvetica, sans-serif;
+    padding-bottom: 5px;
+    padding-top: 5px;
+    padding-left: 5px;
+    padding-right: 5px;
+    border: none;
+    width: auto;
+    
+    
+    background-color: black;
+    color:white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+    vertical-align: middle;
+    transition: box-shadow 0.2s;
+    transition: background-color 0.1s;
+}
+
+.search_button_style:hover{
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+}
+.search_button_style:active{
+    background-color: green;
+}
+
+
+.table_location{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 20px;
+    border:2px solid;
+    border-collapse: collapse;
+    
+
+    
+   
+}
+.table_style{
+    border-spacing: 0;
+    
+    
+}
+
+
+
+.table_header_text_style{
+    
+    font-family:Helvetica, sans-serif;
+    font-weight:bold;
+    font-size: 25px;
+    padding:10px;
+    border-spacing: 0;
+    border-bottom: 2px solid;
+    background-color: lightgray;
+    
+    
+
+}
+
+.table_entry_text_style{
+
+    font-family:Helvetica, sans-serif;
+    font-size: 20px;
+    padding: 10px;
+    background-color: lightblue;
+    border:1px;
+    
+    
+    
+ 
+}

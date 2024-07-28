@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" href="/static/css/radwechsel.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/radwechsel.css') }}">
+  </head>
+  
+  <body>
+
+    <div class="center">
+        
+
+        
+    </div>
+
+    <div class="center">
+      <form method="post" >
+        {{form.hidden_tag()}}
+        <div class="search_input_collumns">
+          <div class="search_input_rows">
+            {{form.lagerplatzeintrag.label(class="label_style")}}
+            {{form.kennzeicheneintrag.label(class="label_style")}}
+            {{form.nameeintrag.label(class="label_style")}}
+            {{form.autoeintrag.label(class="label_style")}}
+            {{form.reifenarteintrag.label(class="label_style")}}
+            {{form.profiltiefevaeintrag.label(class="label_style")}}
+            {{form.profiltiefehaeintrag.label(class="label_style")}}
+            {{form.reifengrößevaeintrag.label(class="label_style")}}
+            {{form.reifengrößehaeintrag.label(class="label_style")}}
+
+
+
+
+
+          </div>
+
+          <div class="search_input_rows">
+            {{form.lagerplatzeintrag(class="search_input_box_style")}}
+            {{form.kennzeicheneintrag(class="search_input_box_style")}}
+            {{form.nameeintrag(class="search_input_box_style")}}
+            {{form.autoeintrag(class="search_input_box_style")}}
+            {{form.reifenarteintrag(class="search_input_box_style")}}
+            {{form.profiltiefevaeintrag(class="search_input_box_style")}}
+            {{form.profiltiefehaeintrag(class="search_input_box_style")}}
+            {{form.reifengrößevaeintrag(class="search_input_box_style")}}
+            {{form.reifengrößehaeintrag(class="search_input_box_style")}}
+          </div>
+        </div>
+        
+        <div class="center">
+
+          <div>
+            {{form.submiteintrag(class="main_button_style")}}
+            
+            <form action="/" method="POST">
+              <button type="submit">PDF</button>
+              
+            </form>
+          </div>
+
+        </div>
+
+        </div>
+    </form>
+      
+    </div>
+    <div class="center">
+        
+
+    </div>
+
+    
+
+
+
+  </body>
+
+
+
+
+</html>

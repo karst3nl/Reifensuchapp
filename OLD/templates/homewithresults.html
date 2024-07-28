@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" href="/static/css/home.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+  </head>
+  
+  <body>
+    
+    <div class="center">
+        <form action="/radwechsel" method="POST">
+            <div class="main_buttons_location">
+                <button class="main_button_style" type="submit">Radwechsel</button>
+            </div>
+        </form>
+        <form action="/neueinlagerung" method="POST">
+            <div class="main_buttons_location">
+                <button class="main_button_style">Neueinlagerung</button>
+            </div>
+        </form>
+        <form action="/Auslagerung" method="POST">
+            <div class="main_buttons_location">
+                <button class="main_button_style">Auslagerung</button>
+            </div>
+        </form>
+     
+    </div>
+
+    <div class="center">
+        <div class="search_input_rows">
+            <form action="/search_lagerplatz" method="post">
+                <div class="search_input_collumns">
+                    <input type="text" name="lagerplatz" class="search_input_box_style" placeholder="Lagerplatz"></input>
+                </div>
+             </form>
+             <form action="/search_kennzeichen" method="post">
+                <div class="search_input_collumns">
+                    <input type="text" name="kennzeichen" class="search_input_box_style" placeholder="Kennzeichen"></input>
+                </div>
+             </form>
+             <form action="/search_name" method="post">
+                <div class="search_input_collumns">
+                    <input type="text" name="name" class="search_input_box_style" placeholder="Name"></input>
+                </div>
+             </form>
+
+
+                
+        </div>
+      
+    </div>
+    <div class="center">
+        <div class="table_location">
+            <table class="table_style">
+                <tr>
+                    <th class="table_header_text_style">Datum</th>
+                    <th class="table_header_text_style">Tätigkeit</th>
+                    <th class="table_header_text_style">Lagerplatz</th>
+                    <th class="table_header_text_style">Kennzeichen</th>
+                    <th class="table_header_text_style">Name</th>
+                    <th class="table_header_text_style">Auto</th>
+                    <th class="table_header_text_style">Reifenart</th>
+                    <th class="table_header_text_style">Profiltiefe</th>
+                        
+                </tr>
+                {% for row in final_results %}
+                <tr>
+
+                    <td class="table_entry_text_style">{{ row.datum }}</td>
+                    <td class="table_entry_text_style">{{ row.tätigkeit}}</td>
+                    <td class="table_entry_text_style">{{ row.lagerplatz }}</td>
+                    <td class="table_entry_text_style">{{ row.kennzeichen }}</td>
+                    <td class="table_entry_text_style">{{ row.name }}</td>
+                    <td class="table_entry_text_style">{{ row.auto }}</td>
+                    <td class="table_entry_text_style">{{ row.reifenart }}</td>
+                    <td class="table_entry_text_style">{{ row.profiltiefe }}</td>
+                    
+
+                </tr>
+                {% endfor %}
+        
+             </table>
+        </div>
+
+    </div>
+
+    
+
+
+
+  </body>
+
+
+
+
+</html>
