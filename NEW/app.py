@@ -1,5 +1,4 @@
 from flask import Flask, app, json, redirect, render_template, request, session, url_for, jsonify, flash
-from fpdf import FPDF
 import csv
 import os
 from datetime import datetime
@@ -169,4 +168,4 @@ def auslagerungeintrag_submit_seite():
 
 
 if __name__ == '__main__':
-    app.run(host="192.168.178.116", debug=True)
+    app.run(host="127.0.0.1", debug=True)
