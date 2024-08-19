@@ -22,7 +22,6 @@ def suchanfrage():
         reader = csv.DictReader(csvfile)
         data = list(reader)
         reversed_data = list(reversed(data))
-        print(suchanfrage);
         for row in reversed_data:
             if suchanfrage == row['NAME']:
                 results_lagerplatz.append(row)
@@ -32,7 +31,7 @@ def suchanfrage():
                results_lagerplatz.append(row)
     
     ergebnisse = results_lagerplatz
-
+    
 
     return render_template('startseite_ergebnisse.html',suchergebnisse=ergebnisse) 
 
@@ -73,6 +72,7 @@ def radwechseleintrag_submit_seite():
     radschrauben = request.form.get("radschrauben_input")
     felgenschloss = request.form.get("felgenschloss_input")
     hinweise = request.form.get("hinweise_input")
+    radkappen = request.form.get("radkappen_input")
 
     ##lager und lagernummer werden zusammengeführt in eine Variable
     lagerplatz = lager + "." + lagernummer
@@ -81,7 +81,7 @@ def radwechseleintrag_submit_seite():
     auto = automarke + " " + automodell
 
     ## variable aus Form in Liste und Liste als Variable um in CSV Datei einzutragen
-    csv_input = [now_date,tätigkeit,name,kennzeichen,lagerplatz,auto,reifenart,felgenart,profiltiefevorne,profiltiefehinten,radschrauben,felgenschloss,hinweise]
+    csv_input = [now_date,tätigkeit,name,kennzeichen,lagerplatz,auto,reifenart,felgenart,profiltiefevorne,profiltiefehinten,radschrauben,felgenschloss,radkappen,hinweise]
     
     ## CSV Datei wird geöffnet und neue Zeile wird geschrieben
     with open ("data.csv", mode="a", newline="") as csvfile:
@@ -89,7 +89,19 @@ def radwechseleintrag_submit_seite():
         writer.writerow(csv_input)
 
 
-    return  render_template('eintrag_zum_drucken.html',datumforpdf=date_for_pdf,nameforpdf=name,kennzeichenforpdf=kennzeichen,lagerplatzforpdf=lagerplatz,autoforpdf=auto,reifenartforpdf=reifenart,felgenartforpdf=felgenart,profiltiefevorneforpdf=profiltiefevorne,profiltiefehintenforpdf=profiltiefehinten,radschraubenforpdf=radschrauben,felgenschlossforpdf=felgenschloss,hinweiseforpdf=hinweise)
+    return  render_template('eintrag_zum_drucken.html',datumforpdf=date_for_pdf,
+                            nameforpdf=name,
+                            kennzeichenforpdf=kennzeichen,
+                            lagerplatzforpdf=lagerplatz,
+                            autoforpdf=auto,
+                            reifenartforpdf=reifenart,
+                            felgenartforpdf=felgenart,
+                            profiltiefevorneforpdf=profiltiefevorne,    
+                            profiltiefehintenforpdf=profiltiefehinten,
+                            radschraubenforpdf=radschrauben,
+                            felgenschlossforpdf=felgenschloss,
+                            radkappenforpdf=radkappen,
+                            hinweiseforpdf=hinweise)
 
 
 @app.route('/neueinlagerungeintrag_submit_seite',methods=['POST','GET']) 
@@ -125,7 +137,7 @@ def neueinlagerungeintrag_submit_seite():
     auto = automarke + " " + automodell
 
     ## variable aus Form in Liste und Liste als Variable um in CSV Datei einzutragen
-    csv_input = [now_date,tätigkeit,name,kennzeichen,lagerplatz,auto,reifenart,felgenart,profiltiefevorne,profiltiefehinten,radschrauben,felgenschloss,hinweise]
+    csv_input = [now_date,tätigkeit,name,kennzeichen,lagerplatz,auto,reifenart,felgenart,profiltiefevorne,profiltiefehinten,radschrauben,felgenschloss,radkappen,hinweise]
     
     ## CSV Datei wird geöffnet und neue Zeile wird geschrieben
     with open ("data.csv", mode="a", newline="") as csvfile:
@@ -133,7 +145,19 @@ def neueinlagerungeintrag_submit_seite():
         writer.writerow(csv_input)
 
 
-    return  render_template('eintrag_zum_drucken.html',datumforpdf=date_for_pdf,nameforpdf=name,kennzeichenforpdf=kennzeichen,lagerplatzforpdf=lagerplatz,autoforpdf=auto,reifenartforpdf=reifenart,felgenartforpdf=felgenart,profiltiefevorneforpdf=profiltiefevorne,profiltiefehintenforpdf=profiltiefehinten,radschraubenforpdf=radschrauben,felgenschlossforpdf=felgenschloss,hinweiseforpdf=hinweise)
+    return  render_template('eintrag_zum_drucken.html',datumforpdf=date_for_pdf,
+                            nameforpdf=name,
+                            kennzeichenforpdf=kennzeichen,
+                            lagerplatzforpdf=lagerplatz,
+                            autoforpdf=auto,
+                            reifenartforpdf=reifenart,
+                            felgenartforpdf=felgenart,
+                            profiltiefevorneforpdf=profiltiefevorne,
+                            profiltiefehintenforpdf=profiltiefehinten,
+                            radschraubenforpdf=radschrauben,
+                            felgenschlossforpdf=felgenschloss,
+                            radkappenforpdf=radkappen,
+                            hinweiseforpdf=hinweise)
 
 @app.route('/auslagerungeintrag_submit_seite',methods=['POST','GET']) 
 def auslagerungeintrag_submit_seite():

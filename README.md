@@ -53,3 +53,13 @@ Wird benutzt wenn neu angelieferte Räder/Reifen in das Lager der Werkstatt eing
  - Lagerplatz counter auf Startseite (freie Plätze von Gesamt)
  - Freie Lagerplätze in eigener CSV Datei verwalten
  - 
+
+
+
+## Frei Plätze
+Plätze können diese Zustände haben:
+- besetzt
+- frei
+- reserviert
+
+

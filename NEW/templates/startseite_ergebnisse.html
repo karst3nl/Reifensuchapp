@@ -100,6 +100,17 @@
         
         
     }
+    .header_h{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 18px;
+        width: 450px;
+        padding-left: 10px;
+        padding-right: 10px;
+        height:40px;
+        
+        
+        
+    }
 
     .header_profiltiefe{
         font-family: Helvetica, Sans-Serif;
@@ -118,9 +129,20 @@
         height:30px;
     }
     
+    .hinweistext{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 14px;
+        font-weight: bold;
+    }
     
 
-    
+    .bold{
+        font-weight: bold;
+    }
+    .bold2{
+        font-weight: bold;
+        font-size: 18px;
+    }
     
 
    
@@ -160,8 +182,8 @@
     </div>
 
     <div class="grid2">
-        <div>
-            <p>Eingabe von Namen , Kennzeichen oder Lagerplatz</p>
+        <div class="hinweistext">
+            <p>Name, Kennzeichen oder Lagerplatz eingeben</p>
         </div>
     </div>
 
@@ -201,9 +223,7 @@
                 <th class="header_t">Felgenart</th>
                 <th class="header_profiltiefe"> VA</th>
                 <th class="header_profiltiefe"> HA</th>
-                <th class="header_t">Radschrauben</th>
-                <th class="header_t">Felgenschloss</th>
-                <th class="header_t">Hinweise</th>
+                <th class="header_h">Hinweise</th>
                     
             </tr>
 
@@ -220,9 +240,15 @@
                 <td class="datum_style">{{ row.FELGENART }}</td>
                 <td class="datum_style">{{ row.PROFILTIEFEVORNE }}</td>
                 <td class="datum_style">{{ row.PROFILTIEFEHINTEN }}</td>
-                <td class="datum_style">{{ row.RADSCHRAUBEN }}</td>
-                <td class="datum_style">{{ row.FELGENSCHLOSS }}</td>
-                <td class="datum_style">{{ row.HINWEISE }}</td>
+                <td class="datum_style">
+                    
+                    <div><label class="bold">Felgenschloss:</label> {{ row.FELGENSCHLOSS }}</div>
+                    <div><label class="bold">Radschrauben:</label> {{ row.RADSCHRAUBEN }}</div>
+                    <div><label class="bold">Radkappen:</label> {{ row.RADKAPPEN }}</div>
+                    <div><label class="bold2">{{ row.HINWEISE }}</label></div>
+                    
+                    
+                 </td>
 
 
             </tr>
