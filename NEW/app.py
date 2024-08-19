@@ -114,6 +114,7 @@ def neueinlagerungeintrag_submit_seite():
     profiltiefevorne = request.form.get("profiltiefe_vorne_input")
     profiltiefehinten = request.form.get("profiltiefe_hinten_input")
     radschrauben = request.form.get("radschrauben_input")
+    radkappen = request.form.get("radkappen_input")
     felgenschloss = request.form.get("felgenschloss_input")
     hinweise = request.form.get("hinweise_input")
 
