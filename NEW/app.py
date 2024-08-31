@@ -31,7 +31,7 @@ def suchanfrage():
                results_lagerplatz.append(row)
     
     ergebnisse = results_lagerplatz
-    
+
 
     return render_template('startseite_ergebnisse.html',suchergebnisse=ergebnisse) 
 
@@ -89,7 +89,7 @@ def radwechseleintrag_submit_seite():
         writer.writerow(csv_input)
 
 
-    return  render_template('eintrag_zum_drucken.html',datumforpdf=date_for_pdf,
+    return  render_template('eintrag-zum-drucken-rw-neu.html',datumforpdf=date_for_pdf,
                             nameforpdf=name,
                             kennzeichenforpdf=kennzeichen,
                             lagerplatzforpdf=lagerplatz,
@@ -145,7 +145,7 @@ def neueinlagerungeintrag_submit_seite():
         writer.writerow(csv_input)
 
 
-    return  render_template('eintrag_zum_drucken.html',datumforpdf=date_for_pdf,
+    return  render_template('eintrag-zum-drucken-rw-neu.html',datumforpdf=date_for_pdf,
                             nameforpdf=name,
                             kennzeichenforpdf=kennzeichen,
                             lagerplatzforpdf=lagerplatz,
@@ -174,13 +174,16 @@ def auslagerungeintrag_submit_seite():
     kennzeichen = request.form.get("kennzeichen_input").upper()
     lager = request.form.get("lager_input")
     lagernummer = request.form.get("lagernummer_input")
+    automarke = request.form.get("automarke_input")
+    automodell = request.form.get("automodell_input")
 
-
+    ##automarke und automodell werden zusammengeführt in eine Variable
+    auto = automarke + " " + automodell
     ##lager und lagernummer werden zusammengeführt in eine Variable
     lagerplatz = lager + "." + lagernummer
 
     ## variable aus Form in Liste und Liste als Variable um in CSV Datei einzutragen
-    csv_input = [now_date,tätigkeit,name,kennzeichen,lagerplatz]
+    csv_input = [now_date,tätigkeit,name,kennzeichen,lagerplatz,auto]
     
     ## CSV Datei wird geöffnet und neue Zeile wird geschrieben
     with open ("data.csv", mode="a", newline="") as csvfile:
@@ -188,9 +191,14 @@ def auslagerungeintrag_submit_seite():
         writer.writerow(csv_input)
 
 
-    return  render_template('eintrag_zum_drucken.html',datumforpdf=date_for_pdf,nameforpdf=name,kennzeichenforpdf=kennzeichen,lagerplatzforpdf=lagerplatz)
+    return  render_template('eintrag-zum-drucken-aus.html',datumforpdf=date_for_pdf,
+                            nameforpdf=name,
+                            kennzeichenforpdf=kennzeichen,
+                            lagerplatzforpdf=lagerplatz,
+                            autoforpdf=auto
+                            )
 
 
 
 if __name__ == '__main__':
-    app.run(host="127.0.0.1", debug=True)
+    app.run(host="127.0.0.1", debug=False)
