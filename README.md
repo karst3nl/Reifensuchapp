@@ -54,7 +54,6 @@ Wird benutzt wenn neu angelieferte Räder/Reifen in das Lager der Werkstatt eing
  - Freie Lagerplätze in eigener CSV Datei verwalten
  - 
 
-811pDVCiryRGPjv
 
 
 ## Frei Plätze
