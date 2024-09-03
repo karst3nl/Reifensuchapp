@@ -1,0 +1,265 @@
+<style>
+    
+
+    .center{
+        margin: auto;
+        width: 905px;
+        
+    }
+
+    .grid0 {
+        padding-top: 20px;
+        padding-bottom: 5px;
+        display: grid;
+        grid-template-columns: 166px;
+        column-gap: 5px;
+        row-gap: 5px;
+        
+    }
+    .header{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 39px; 
+        height: 100%;
+        width: 166px;
+    }
+    .homebutton{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 20px; 
+        height: 40px;
+        width: 166px;
+        
+    }
+    .grid1 {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        display: grid;
+        grid-template-columns:166px 166px 166px 166px 50px 166px;
+        column-gap: 5px;
+        row-gap: 5px;
+    }
+    .spacer {
+        width: 50px;
+    }
+
+
+    .grid2 {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        display: grid;
+        grid-template-columns: 337px 166px;
+        column-gap: 5px;
+        row-gap: 5px;
+    }
+
+
+
+    .grid3 {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        display: grid;
+        grid-template-columns: 508px 166px;
+        column-gap: 5px;
+        row-gap: 5px;
+    }
+
+    .inputbox{
+        height: 40px;
+        width: 100%;
+    }
+    .absendenbutton{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 20px;
+        width: 100%;
+        height: 40px;
+    }
+    .hinweistext{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+
+    .table_style{
+        
+        text-align: left;
+        font-family: Helvetica, Sans-Serif;
+        font-size: 15px;
+        border-collapse: collapse;
+       
+        
+
+    }
+    
+    
+    th, td {
+        border-bottom: 1px solid #ddd;
+    }
+    th {
+        background-color: coral;
+        color: black;
+    }
+    tr:nth-child(even) {background-color: #f2f2f2;}
+
+    tr:hover {background-color: coral;}
+
+    .header_t{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 18px;
+        width: 150px;
+        padding-left: 10px;
+        padding-right: 10px;
+        height:40px;
+        
+        
+        
+    }
+    .header_h{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 18px;
+        width: 450px;
+        padding-left: 10px;
+        padding-right: 10px;
+        height:40px;
+        
+        
+        
+    }
+
+    .header_profiltiefe{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 18px;
+        width: 100px;
+        padding-left: 10px;
+        padding-right: 10px;
+        height:40px;
+        
+        
+        
+    }
+
+    .datum_style{
+        padding-left: 10px;
+        height:30px;
+    }
+    
+    .hinweistext{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 14px;
+        font-weight: bold;
+    }
+    
+
+    .bold{
+        font-weight: bold;
+    }
+    .bold2{
+        font-weight: bold;
+        font-size: 18px;
+    }
+   
+</style>
+
+
+<div class="center">
+
+    <div class="grid0">
+
+        <div class="g0_r1">
+            <label class="header">Startseite</label>
+        </div>
+        
+    </div>
+
+    <div class="grid1">
+        <div class="g1_r1">
+            <a href="/radwechseleintrag_seite">
+                <button class="homebutton">Radwechsel</button>
+            </a>
+        </div>
+
+
+        <div class="g1_r1">
+            <a href="/auslagerungeintrag_seite">
+                <button class="homebutton">Auslagern</button>
+            </a>
+        </div>
+
+        <div class="g1_r1">
+            <a href="/neueinlagerungeintrag_seite">
+                <button class="homebutton">Neueinlagerung</button>
+            </a>
+        </div>
+        <div class="g1_r1">
+            <a href="/reservierungeintrag_seite">
+                <button class="homebutton">Reservieren</button>
+            </a>
+        </div>
+        <div class="spacer">  
+        </div>
+        <div class="g1_r1">
+            <a href="/freieplätze">
+                <button class="homebutton">Freie Plätze</button>
+            </a>
+        </div>
+        
+    </div>
+
+    <div class="grid2">
+        <div class="hinweistext">
+            <p>Name, Kennzeichen oder Lagerplatz eingeben</p>
+        </div>
+    </div>
+
+
+
+
+    <form action="/suchanfrage" method="post">
+
+
+        <div class="grid3">
+            <div class="g3_r1">
+                <input class="inputbox" placeholder="Suche" name="suche"></input>
+            </div>
+
+            <div>
+                <button type="submit" class="absendenbutton"> suchen</button>
+            </div>
+
+        </div>
+    </form>
+
+
+
+
+
+
+
+ 
+
+    <div class="grid4">
+        <div>
+
+            <table class="table_style">
+                <tr>
+                    <th class="header_t">Freie Plätze</th>
+                        
+                </tr>
+
+                {% for row in freie %}
+                <tr>
+
+                    <td class="datum_style">{{ row.lagerplatz }}</td>
+
+
+                </tr>
+                {% endfor %}
+        
+            </table>
+
+        
+        </div>
+
+
+
+    </div>
+</div> 

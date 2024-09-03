@@ -1,0 +1,210 @@
+
+<style>
+    .center{
+        margin: auto;
+        width: 510px;
+    }
+    .grid0 {
+        padding-top: 20px;
+        
+        padding-bottom: 5px;
+        display: grid;
+        grid-template-columns: 510px;
+        column-gap: 5px;
+        row-gap: 5px;
+
+
+    }
+    .g0_r1{
+        height: 30px;
+        
+    }
+    .g0_r2{
+        height: 70px;
+        
+    }
+    .header{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 40px; 
+        height: 100%;
+    }
+    .homebutton{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 20px; 
+        width: 120px;
+        height: 100%;
+    }
+
+
+    .grid1 {
+       
+        padding-bottom: 15px;
+        display: grid;
+        grid-template-columns: 255px 125px 125px;
+        column-gap: 5px;
+        row-gap: 5px;
+        text-align: center;
+
+    }
+    .grid2 {
+        
+        padding-right: 0px;
+        padding-bottom: 15px;
+        display: grid;
+        grid-template-columns: 125px 125px 125px 125px;
+        row-gap: 5px;
+        column-gap: 5px;
+        text-align: center;
+        
+    }
+
+    .grid3 {
+        
+        padding-bottom: 15px;
+        display: grid;
+        grid-template-columns: 255px 125px;
+        row-gap: 5px;
+        column-gap: 5px;
+        text-align: right;
+        
+    }
+    .grid4 {
+       
+        padding-bottom: 15px;
+        display: grid;
+        grid-template-columns: 125px 385px ;
+        column-gap: 5px;
+        row-gap: 5px;  
+        text-align: right;
+        
+    }
+    
+    .inputbox{
+        height: 45px;
+        width: 100%;
+        font-family: Helvetica, Sans-Serif;
+        font-size: 15px; 
+
+    }
+
+    .inputboxhinweise{
+        height: 90px;
+        width: 100%;
+        padding-top: 10px;
+        resize: none;
+
+    }
+
+    
+    .inputbox:focus{
+        background-color: lightblue;
+        
+    }
+
+    .labeltext{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 18px; 
+        height: 45px;
+    }
+    
+    .labeltexthinweise{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 18px; 
+        height: 90px;
+    }
+
+    .labeltextradschrauben{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 18px; 
+        height: 45px;
+        resize: none;
+    }
+
+    .selectbox{
+        height: 45px;
+        width: 125px;
+        text-align: center;
+
+    }
+
+    .selectboxreifenart{
+        height: 45px;
+        width: 125px;
+        text-align: center;
+
+    }
+
+    .absendenbutton{
+        font-family: Helvetica, Sans-Serif;
+        font-size: 20px; 
+        width: 515px;
+        height: 45px;
+    }
+
+
+
+</style>
+
+<div class="center">
+
+<div class="grid0">
+
+    <div class="g0_r1">
+        <a href="/">
+            <button class="homebutton">Startseite</button>
+        </a>
+    </div>
+
+    <div class="g0_r2">
+        <label class="header">Reservierungseintrag</label>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+<form action="/reservierungeintrag_submit_seite" method="post">
+<div class="grid1">
+    
+    <div >
+        <input class="inputbox" placeholder="Name" name="name_input" required ></input>
+    </div>
+
+    <div>
+        <select class="selectbox" name="lager_input" required>
+            <option value=""disabled selected>Lagerort</option>
+            <option value="OL">Oben Links</option>
+            <option value="OR">Oben Rechts</option>
+            <option value="C1">Container 1</option>
+            <option value="C2">Container 2</option>
+            <option value="C3">Container 3</option>
+            <option value="C4">Container 4</option>
+            <option value="U">Unten</option>
+        </select>
+    </div>
+
+    <div>
+        <input placeholder="Lagernummer" class="inputbox" name="lagernummer_input" required></input>
+    </div>
+
+    <div>
+        <input class="inputbox" name="kennzeichen_input" placeholder="Kennzeichen"  ></input>
+    </div>
+
+   
+</div>
+
+<div>
+    <button type=submit class="absendenbutton" > Absenden</button>
+</div>
+
+
+</form>
+
+</div>
