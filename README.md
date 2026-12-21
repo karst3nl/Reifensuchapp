@@ -1,65 +1,48 @@
-# Reifensuchapp
+# Reifensuchapp (archiviert)
 
+> **Dieses Repository ist archiviert und wird nicht mehr weiterentwickelt.**
+>
+> Die aktive Weiterentwicklung läuft unter **[karst3nl/reifenapp-2](https://github.com/karst3nl/reifenapp-2)** – einer lokalen Reifen- und Radsatzverwaltung für Kfz-Werkstätten auf Basis von Go, SQLite und Raspberry Pi, ohne Cloud.
 
-entwickelt zur Anwendung in KFZ-Werkstätten um Kunden bzw. Fahrzeugdaten zu verwalten.
-Im speziellen ist das Programm dafür auslegt die Lagerung der Räder / Reifen zu verwalten, durchsuchen und zu vereinfachen.
+## Was war die Reifensuchapp?
 
-Das Programm ermöglicht es mit der Sucheingabe von Kundendaten (Kennzeichen, Name und Lagerplatz) die Datenbank zu durchsuchen und jede übereinstimmung anzuzeigen.
+Die Reifensuchapp war ein erster Prototyp einer einfachen Lagerverwaltung für Räder und Reifen in einer Kfz-Werkstatt. Sie lief als kleine Webanwendung mit Python und Flask, speicherte alle Daten in CSV-Dateien und wurde lokal im Browser bedient.
 
-## Anwendung
+Ziel war es, den Werkstattalltag rund um die Rädereinlagerung abzubilden:
 
-Das Öffnen des webbasierten Programms führt zur Startseite, auf dieser gibt es 4 Interaktionsmöglichkeiten 
+- **Suchen:** Kunden, Fahrzeuge und Radsätze über Name, Kennzeichen oder Lagerplatz finden.
+- **Radwechsel:** Durchgeführte Radwechsel erfassen und einen ausdruckbaren Beleg für den Kunden erzeugen.
+- **Neueinlagerung:** Neu angelieferte Räder/Reifen einem freien Lagerplatz zuordnen.
+- **Auslagerung:** Eingelagerte Räder/Reifen wieder ausbuchen und den Lagerplatz freigeben.
+- **Reservierung** (im Teststand): Lagerplätze für Kunden vormerken und freie, belegte und reservierte Plätze getrennt verwalten.
 
- - Radwechsel
- - Auslagern
- - Neueinlagerung
- - eingabe in die Suchleiste
+Die Daten wurden in CSV-Dateien gespeichert (`data.csv` für Vorgänge, dazu `frei.csv`, `belegt.csv` und `reserviert.csv` in der Testversion). Jeder Vorgang erhielt einen Zeitstempel und eine Tätigkeit, sodass die Suche die Historie eines Radsatzes anzeigen konnte.
 
-Diese Interaktionsmöglichkeiten sind auf den Arbeitsablauf der KFZ-Werkstatt angepasst.
+## Aufbau des Repositories
 
-### Radwechsel
-Wird benutzt wenn ein Radwechsel durchgerführt wird und die Räder in Werkstatt einglagert sind.
+Das Repository enthält drei Entwicklungsstände nebeneinander:
 
-Durch klicken des Knopfes öffnet sich ein Formular indem Kundendaten, Fahrzeugdaten und relevante Daten zu Räder und Reifen vom Benutzer eingeben müssen.
+| Ordner | Inhalt |
+| --- | --- |
+| `1-NEW` | Neuere Flask-Version mit Suche, Radwechsel-, Auslagerungs- und Neueinlagerungsformularen sowie Druckbelegen |
+| `2-TESTING` | Teststand mit zusätzlicher Reservierungsfunktion und Verwaltung freier/belegter/reservierter Lagerplätze |
+| `3-OLD` | Erste ältere Version der Webanwendung mit PDF-Erzeugung |
 
-Diese Daten werden bei absenden des Formulars in die CSV datei eingefügt und sind dadurch durch die Sucheingabe auf der Startseite suchbar.
+## Verwendete Technologien
 
-Daten die durch dieses Formular gesichert werden bekommen eine Tätigkeitsvariable zugeschrieben die mit in der CSV Datei gespeichert wird und in den Suchergebnissen sichtbar wird.
+- Python
+- Flask
+- HTML / CSS (Jinja2-Templates)
+- CSV-Dateien als Datenspeicher
 
-Nach absenden des Formulars öffnet sich eine neue Website die für den Kunden relevante Daten auflistet und so einen "Beleg" darstellt. Dieser kann per Tastenkombination Windows(STRG + P) oder MacOS(CMD + P) ausgedruckt und dem Kunden überreicht werden.
+## Nachfolger
 
-### Auslagern
-Wird benutzt wenn ein Radwechsel durchgerführt wird und die Räder/Reifen in Werkstatt einglagert sind, der Kunde die Räder aber nicht mehr einlagert haben möchte.
+Die Reifensuchapp wurde durch **Reifenapp 2.0** ersetzt:
 
-### Neueinlagerung
-Wird benutzt wenn neu angelieferte Räder/Reifen in das Lager der Werkstatt eingelagert werden sollen. Hierfür muss vorher ein leerer Lagerplatz bekannt sein der dann im Formular mit den restlichen Daten gesichert wird.
+👉 **[https://github.com/karst3nl/reifenapp-2](https://github.com/karst3nl/reifenapp-2)**
 
+Der Nachfolger führt die Idee als vollwertige, lokal betriebene Anwendung fort: Go statt Flask, SQLite statt CSV, Raspberry-Pi-Betrieb, Historie, Inventur, Druckverwaltung, Benutzerverwaltung und vieles mehr. Issues, Pull Requests und alle weiteren Änderungen gehören ausschließlich in das neue Repository.
 
+## Lizenz / Nutzung
 
-
-
-## verwendete Technologien, Sprachen
- - Python
- - Flask
- - HTML
- - CSS
- - CSV
-
-
-
- # Noch fehlende Features
-
- - Lagerplatz reservierung
- - Lagerplatz counter auf Startseite (freie Plätze von Gesamt)
- - Freie Lagerplätze in eigener CSV Datei verwalten
- - 
-
-
-
-## Frei Plätze
-Plätze können diese Zustände haben:
-- besetzt
-- frei
-- reserviert
-
-
+Dieses Repository dient nur noch als Archiv. Der Code bleibt zu Referenzzwecken einsehbar, wird aber nicht mehr gepflegt.
